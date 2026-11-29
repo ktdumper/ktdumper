@@ -143,6 +143,13 @@ DEVICES = [
         "exit": SerialNecExitServiceMode(),
     }),
 
+
+    Device("n506is", "serial", {
+        "dump_nor_a": SerialNecMemoryDumper(base=0x04000000, size=MB(32)),
+        "dump_nor_b": SerialNecMemoryDumper(base=0x08000000, size=MB(32)),
+        "exit": SerialNecExitServiceMode(),
+    }),
+    
     Device("n2051", (0x0a3c, 0x000d), {
         "probe_nor": NecNorProbe(base=0x0),
         "dump_nor": NecMemoryDumper(base=0x0, size=MB(32)),
