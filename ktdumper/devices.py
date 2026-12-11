@@ -125,6 +125,11 @@ DEVICES = [
 
     # DOCOMO
 
+    Device("n504is", "serial", {
+        "dump_nor": SerialNecMemoryDumper(base=0x00000000, size=MB(32)),
+        "exit": SerialNecExitServiceMode(),
+    }),
+
     Device("n505i", "serial", {
         "dump_nor": SerialNecMemoryDumper(base=0x01000000, size=MB(32)),
         "dump_nand": SerialNecNandDumper(size=MB(16)),
