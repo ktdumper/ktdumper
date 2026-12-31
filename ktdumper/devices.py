@@ -1111,6 +1111,13 @@ DEVICES = [
     ################################################################################################
 
     # WARNING careful about copy pasting this for more models as some of them get stuck/bricked in the updater mode
+    
+    Device("sh902i", 0x04dd, 0x90c9, {
+        "dump_nor_a": SusMemoryDumper_v2(base=0x08000000, size=MB(64)),
+        "dump_nor_b": SusMemoryDumper_v2(base=0x10000000, size=MB(32)),
+        "dump_nor_c": SusMemoryDumper_v2(base=0x12000000, size=MB(32)),
+    }, bufsz=0x800, lroff=0x1c, shared_base=0xA2600000, usb_poll=0xA0710405, usb_read=0xA071051F, usb_write=0xA07105B7),
+    
     Device("sh902is", 0x04dd, 0x90fe, {
         "dump_nor": SusMemoryDumper_v2(base=0x08000000, size=MB(64)),
         "dump_nand": SusSuperandDumper_v2(size=MB(64)),
@@ -1311,6 +1318,13 @@ DEVICES = [
         "nand_id": ShSrecExploitNandId_v2(),
     }, payload_base=0xE55B0000, fatal_err=0x60c048dc, usb_interrupt=0x60c02000, usb_getch=0x60c03fa8, usb_send=0x60c041ac, usb_send_commit=0x60c03b28,
        nand_data=0x16000000, nand_addr=0x16000010, nand_cmd=0x16000020),
+
+    Device("sh-04b", 0x04dd, 0x92ee, {
+        "dump_nor": ShSrecExploitMemoryDumper_v2(base=0x30000000, size=MB(128)),
+        "nand_id": ShSrecExploitNandId_v2(),
+        "dump_nand": ShSrecExploitNandDumper_v2(size=MB(512)),
+    }, payload_base=0xE55B0000, fatal_err=0x60604d0c, usb_interrupt=0x60601000, usb_getch=0x606043d4, usb_send=0x60604664, usb_send_commit=0x60603e94,
+       nand_data=0x10000000, nand_addr=0x10000010, nand_cmd=0x10000020),
 
     Device("sh-06b", 0x04dd, 0x9302, {
         "dump_nand": ShSrecExploitMlbaDumper_v2(),
